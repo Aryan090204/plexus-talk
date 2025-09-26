@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlexusTalk - The Ultimate Meeting Experience</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Socket.IO for WebRTC signaling -->
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <!-- Login/Landing Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="hero-section">
+                <h1 class="hero-title">PlexusTalk</h1>
+                <p class="hero-subtitle">The Ultimate Meeting Experience</p>
+                <p class="hero-description">Connect, Collaborate, Create</p>
+            </div>
+
+            <div class="auth-container">
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form active">
+                    <div class="auth-header">
+                        <h2 class="auth-title">
+                            <i class="fas fa-video"></i>
+                            Sign in to continue your meeting experience
+                        </h2>
+                        <p class="auth-subtitle">Join thousands of teams using PlexusTalk</p>
+                    </div>
+
+                    <form id="loginFormElement" class="form">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="loginEmail" class="form-input" required>
+                                <label class="form-label">Email address</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-group">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="loginPassword" class="form-input" required>
+                                <label class="form-label">Password</label>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                            <div class="btn-loading hidden">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+
+                        <div class="divider">
+                            <span>Or continue with</span>
+                        </div>
+
+                        <div class="social-auth">
+                            <button type="button" class="social-btn google">
+                                <i class="fab fa-google"></i>
+                                Google
+                            </button>
+                            <button type="button" class="social-btn apple">
+                                <i class="fab fa-apple"></i>
+                                Apple
+                            </button>
+                            <button type="button" class="social-btn github">
+                                <i class="fab fa-github"></i>
+                                GitHub
+                            </button>
+                        </div>
+
+                        <p class="auth-switch">
+                            Don't have an account? 
+                            <a href="#" id="showRegister" class="auth-link">Sign up</a>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-form">
+                    <div class="auth-header">
+                        <h2 class="auth-title">
+                            <i class="fas fa-user-plus"></i>
+                            Create your PlexusTalk account
+                        </h2>
+                        <p class="auth-subtitle">Start hosting meetings in seconds</p>
+                    </div>
+
+                    <form id="registerFormElement" class="form">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="registerName" class="form-input" required>
+                                <label class="form-label">Full name</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-group">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="registerEmail" class="form-input" required>
+                                <label class="form-label">Email address</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-group">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="registerPassword" class="form-input" required>
+                                <label class="form-label">Password</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-user-plus"></i>
+                            Create Account
+                            <div class="btn-loading hidden">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+
+                        <div class="divider">
+                            <span>Or continue with</span>
+                        </div>
+
+                        <div class="social-auth">
+                            <button type="button" class="social-btn google">
+                                <i class="fab fa-google"></i>
+                                Google
+                            </button>
+                            <button type="button" class="social-btn apple">
+                                <i class="fab fa-apple"></i>
+                                Apple
+                            </button>
+                            <button type="button" class="social-btn github">
+                                <i class="fab fa-github"></i>
+                                GitHub
+                            </button>
+                        </div>
+
+                        <p class="auth-switch">
+                            Already have an account? 
+                            <a href="#" id="showLogin" class="auth-link">Sign in</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <div class="dashboard-container">
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <i class="fas fa-video logo-icon"></i>
+                        <h1 class="logo-text">PlexusTalk</h1>
+                    </div>
+                    <div class="user-section">
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="user-name" id="userName">Ayush kushwaha</span>
+                        </div>
+                        <button class="btn btn-outline" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sign out safely
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <div class="welcome-section">
+                    <h2 class="welcome-title">Ready to start your next meeting?</h2>
+                    <p class="welcome-subtitle">Choose how you want to connect with your team</p>
+                </div>
+
+                <div class="action-grid">
+                    <div class="action-card primary-card" id="createMeetingBtn">
+                        <div class="card-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Start an instant meeting</h3>
+                            <p class="card-description">Create a new meeting room and invite others</p>
+                        </div>
+                        <div class="card-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="action-card secondary-card" id="joinMeetingBtn">
+                        <div class="card-icon">
+                            <i class="fas fa-door-open"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Join with meeting ID</h3>
+                            <p class="card-description">Enter a meeting ID or room code to join</p>
+                        </div>
+                        <div class="card-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-meetings">
+                    <h3 class="section-title">Recent meetings</h3>
+                    <div class="meetings-list">
+                        <div class="meeting-item">
+                            <div class="meeting-info">
+                                <h4 class="meeting-name">Team Standup</h4>
+                                <p class="meeting-time">2 hours ago</p>
+                            </div>
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-redo"></i>
+                                Rejoin
+                            </button>
+                        </div>
+                        <div class="meeting-item">
+                            <div class="meeting-info">
+                                <h4 class="meeting-name">Project Review</h4>
+                                <p class="meeting-time">Yesterday</p>
+                            </div>
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-redo"></i>
+                                Rejoin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Join Meeting Page -->
+    <div id="joinMeetingPage" class="page">
+        <div class="join-meeting-container">
+            <div class="join-header">
+                <button class="btn btn-outline" id="backToDashboard">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Dashboard
+                </button>
+            </div>
+
+            <div class="join-content">
+                <div class="join-form-section">
+                    <div class="form-header">
+                        <i class="fas fa-door-open form-icon"></i>
+                        <h2 class="form-title">Join Meeting</h2>
+                        <p class="form-subtitle">Enter your meeting ID or room code to join</p>
+                    </div>
+
+                    <form id="joinMeetingForm" class="form">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <i class="fas fa-key input-icon"></i>
+                                <input type="text" id="meetingId" class="form-input" required>
+                                <label class="form-label">Meeting ID</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-group">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="displayName" class="form-input" required>
+                                <label class="form-label">Your display name</label>
+                            </div>
+                        </div>
+
+                        <div class="meeting-options">
+                            <label class="option-container">
+                                <input type="checkbox" id="muteAudio">
+                                <span class="option-checkmark"></span>
+                                <i class="fas fa-microphone-slash option-icon"></i>
+                                Join with mic muted
+                            </label>
+
+                            <label class="option-container">
+                                <input type="checkbox" id="disableVideo">
+                                <span class="option-checkmark"></span>
+                                <i class="fas fa-video-slash option-icon"></i>
+                                Join with camera off
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-door-open"></i>
+                            Join Meeting
+                            <div class="btn-loading hidden">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WebRTC Video Call Section (Hidden initially) -->
+    <div id="videoCallPage" class="page">
+        <div class="video-call-container">
+            <!-- Video Call Header -->
+            <div class="video-call-header">
+                <div class="meeting-info">
+                    <h3 id="meetingTitle">Meeting Room</h3>
+                    <span id="meetingParticipants">2 participants</span>
+                </div>
+                <div class="call-actions">
+                    <button id="toggleMicBtn" class="control-btn mic-btn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="toggleVideoBtn" class="control-btn video-btn">
+                        <i class="fas fa-video"></i>
+                    </button>
+                    <button id="shareScreenBtn" class="control-btn screen-btn">
+                        <i class="fas fa-desktop"></i>
+                    </button>
+                    <button id="endCallBtn" class="control-btn end-btn">
+                        <i class="fas fa-phone-slash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video Grid -->
+            <div class="video-grid" id="videoGrid">
+                <!-- Local Video -->
+                <div class="video-wrapper local-video-wrapper">
+                    <video id="localVideo" autoplay playsinline muted></video>
+                    <div class="video-overlay">
+                        <span class="participant-name">You</span>
+                        <div class="video-status">
+                            <i id="localMicStatus" class="fas fa-microphone status-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Remote Video -->
+                <div class="video-wrapper remote-video-wrapper">
+                    <video id="remoteVideo" autoplay playsinline></video>
+                    <div class="video-overlay">
+                        <span class="participant-name" id="remoteName">Participant</span>
+                        <div class="video-status">
+                            <i id="remoteMicStatus" class="fas fa-microphone status-icon"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Panel (Optional) -->
+            <div id="chatPanel" class="chat-panel hidden">
+                <div class="chat-header">
+                    <h4>Meeting Chat</h4>
+                    <button id="closeChatBtn" class="close-chat-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Chat messages will appear here -->
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Type a message...">
+                    <button id="sendChatBtn" class="send-chat-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Control Bar -->
+            <div class="bottom-controls">
+                <div class="control-group">
+                    <button id="toggleChatBtn" class="control-btn">
+                        <i class="fas fa-comments"></i>
+                        <span>Chat</span>
+                    </button>
+                    <button id="participantsBtn" class="control-btn">
+                        <i class="fas fa-users"></i>
+                        <span>Participants</span>
+                    </button>
+                    <button id="settingsBtn" class="control-btn">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle modal-icon"></i>
+                <h3 class="modal-title">Success!</h3>
+            </div>
+            <div class="modal-body">
+                <p id="successMessage">Operation completed successfully!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="closeSuccessModal">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Connection Status -->
+    <div id="connectionStatus" class="connection-status hidden">
+        <div class="status-content">
+            <i class="fas fa-wifi status-icon"></i>
+            <span class="status-text">Connecting...</span>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
